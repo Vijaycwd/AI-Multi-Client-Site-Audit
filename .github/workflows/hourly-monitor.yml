@@ -1,0 +1,58 @@
+name: Effica Hourly Website Status Monitor
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every hour at minute 15 (UTC).
+    - cron: "15 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: effica-hourly-status-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Check all enabled websites
+        run: python status_monitor.py
+
+      - name: Commit hourly status history
+        if: always()
+        run: |
+          if [ -f data/status_history.csv ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/status_history.csv
+            if ! git diff --cached --quiet; then
+              git commit -m "Update hourly website status history [skip ci]"
+              git push
+            fi
+          fi
+
+      - name: Upload hourly status history
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: effica-hourly-status-history
+          path: data/status_history.csv
+          if-no-files-found: warn
+          retention-days: 30

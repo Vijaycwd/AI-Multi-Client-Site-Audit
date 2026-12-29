@@ -1,0 +1,3 @@
+timestamp_utc,client_name,url,http_status,website_status,page_title,load_seconds,performance,accessibility,best_practices,seo,report_file,error
+2026-12-29T11:06:04+00:00,Effica AI,https://www.effica.in,200,UP,"Robotics, Palletizing, Conveyors, Machine Tending, Component Feeding , Line Automation, Contract Manufacturing, Inspection System, Testing Systems, Special Purpose Machine, Pick And Place System, SPM, Machine Building, Machine Assembly, Control Design – Effica Automation Limited, Coimbatore, India.",1.01,,,,,reports/Effica_AI_8ba3c40/audit-report.pdf,HTTP 403
+2026-12-29T11:06:04+00:00,Client Example,https://example.com,200,UP,Example Domain,0.08,,,,,reports/Client_Example_327c3fd/audit-report.pdf,HTTP 403

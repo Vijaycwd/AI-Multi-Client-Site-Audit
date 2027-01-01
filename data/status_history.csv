@@ -21,3 +21,8 @@ timestamp_utc,client_name,url,http_status,website_status,page_title,error
 2027-01-01T00:25:11+00:00,Client Example,https://example.com,200,UP,Example Domain,
 2027-01-01T08:09:47+00:00,Effica AI,https://www.effica.in,200,UP,"Robotics, Palletizing, Conveyors, Machine Tending, Component Feeding , Line Automation, Contract Manufacturing, Inspection System, Testing Systems, Special Purpose Machine, Pick And Place System, SPM, Machine Building, Machine Assembly, Control Design – Effica Automation Limited, Coimbatore, India.",
 2027-01-01T08:09:47+00:00,Client Example,https://example.com,200,UP,Example Domain,
+2027-01-01T16:37:22+00:00,Effica AI,https://www.effica.in,,DOWN,,"Page.goto: Timeout 45000ms exceeded.
+Call log:
+  - navigating to ""https://www.effica.in/"", waiting until ""domcontentloaded""
+"
+2027-01-01T16:37:22+00:00,Client Example,https://example.com,200,UP,Example Domain,
